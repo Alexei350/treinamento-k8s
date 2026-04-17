@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupyter-svc
+  namespace: jupyter-ns
+  labels:
+    app: jupyter
+spec:
+  selector:
+    app: jupyter-pod
+  ports:
+  - protocol: TCP
+    port: 8888
+    targetPort: 8888
+    nodePort: 30000
+  type: NodePort
